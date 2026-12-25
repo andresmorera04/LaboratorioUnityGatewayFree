@@ -12,7 +12,37 @@ Un laboratorio honesto distingue lo que se ejecutó de lo que solo se leyó. Aqu
 | Modelos elegidos por detección automática | `gpt-oss-20b` y `gpt-oss-120b` |
 | Forma de ejecución | Un trabajo que corre cada módulo completo con `98_comprobar_todo` |
 
-La tabla de resultados se publica al terminar la segunda ejecución completa.
+## Resultados
+
+Tres rondas completas el mismo día. La última empezó desde cero: borró todo con `99_limpieza`, clonó este repositorio como carpeta Git y ejecutó los notebooks publicados. Los números cambian un poco en cada ejecución; lo que importa es que se cumpla la comprobación.
+
+| Módulo | Qué se comprobó | Resultado |
+|---|---|---|
+| 00 | Modelos, servicios MCP y tablas de uso y costo visibles | 11 modelos y 13 servicios MCP |
+| 01 | Llamada por HTTP, `ai_query` en SQL y embeddings | Reclamos clasificados como ENTREGA, PRODUCTO y COBRO |
+| 02 | Crear el servicio, repartir tráfico y dar `EXECUTE` | El tráfico se repartió entre los dos modelos: 6 y 4 respuestas, más dos `429` del modelo compartido |
+| 03 | Límite de peticiones por minuto y reintento | Las 3 primeras pasan, las 7 siguientes reciben `429` y el reintento con espera funciona |
+| 04 | Ocultar un correo, bloquear un tema y frenar una manipulación | `ana.perez@example.com` llega como `[EMAIL_ADDRESS]`; las otras dos se bloquean con su motivo |
+| 05 | Consumo por equipo y conversaciones guardadas | Datos disponibles a los pocos minutos: soporte 2 llamadas y 581 tokens; ventas 1 llamada y 360 tokens. Las conversaciones llegaron en las dos primeras rondas; en la última, con la tabla recién creada, aún no habían llegado al terminar el módulo |
+| 06 | Herramientas MCP, pregunta a Genie y agente propio | Norte 610 y Sur 600, por Genie y por `dbsql`; el agente responde Norte |
+| 07 | Métrica oficial, certificación y agente que la usa | 1050, con `MEASURE(ingreso_neto)` |
+| 99 | Borrar lo creado | Se borran servicios, políticas, vista, funciones y tablas |
+
+### Lo que no se llegó a demostrar
+
+| Qué | Por qué |
+|---|---|
+| El **respaldo** en acción (02) | Se configura y se verifica que quedó guardado, pero no se puede tumbar un modelo de Databricks para verlo actuar. El comportamiento se describe según la documentación |
+| Encontrar la **métrica nueva** con `ontology_search` (07) | La búsqueda funciona, pero un objeto recién creado tarda en indexarse y no apareció durante la prueba |
+| Los **ejercicios** de cada módulo | Quedan para ti. Sus soluciones no se ejecutaron como parte de la prueba automática |
+| Permisos entre **varias personas** (02) | Free Edition se probó con un solo usuario, que además es administrador |
+
+### Detalles que solo se ven probando
+
+- Una política con función SQL debe conectarse a las dos fases; con solo `PRE_CALL` la API responde `400`.
+- El modelo rechaza repetir un número de tarjeta por su cuenta, así que la prueba de ocultamiento usa un correo inventado.
+- Un `429` aislado puede aparecer en cualquier módulo si el modelo compartido está ocupado. Repite la celda.
+- En Free Edition, `dbsql` ofreció `execute_sql` y `poll_sql_result`, sin la variante de solo lectura que menciona la documentación. El módulo 06 prefiere esa variante cuando existe.
 
 ## En otro workspace
 

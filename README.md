@@ -34,6 +34,7 @@ En documentación anterior lo verás como *Databricks AI Gateway* o *Unity AI Ga
 | [05. Observabilidad](notebooks/05_observabilidad.ipynb) | ¿Quién usó qué, cuánto costó y qué se dijo? | Sí | Sí | 10 min |
 | [06. Herramientas MCP](notebooks/06_herramientas_mcp.ipynb) | ¿Cómo da un agente uso a mis datos con control? | Sí | Sí | 15 min |
 | [07. Unity Ontology](notebooks/07_unity_ontology.ipynb) | ¿Cómo entiende la IA mi negocio? | Sí | Sí | 15 min |
+| [98. Comprobar todo](notebooks/98_comprobar_todo.ipynb) (opcional) | ¿Funciona el laboratorio en este workspace? | Sí | Sí | 10 min |
 | [99. Limpieza](notebooks/99_limpieza.ipynb) | ¿Cómo borro todo lo que creé? | Sí | | 2 min |
 
 Cada módulo sigue el mismo orden: **el problema, la idea, los pasos, una comprobación, un ejercicio y lo que te llevas**. Son independientes, así que puedes repetir uno sin rehacer los demás.
@@ -59,7 +60,7 @@ No necesitas crear tokens, instalar paquetes ni tener datos propios. Todos los d
 
 ## Qué crea en tu workspace
 
-Todo queda dentro de un único esquema, `lab_unity_gateway`: cuatro servicios de modelo, tres políticas, una función y unas pocas tablas pequeñas. No modifica nada fuera de él. Hace llamadas cortas a modelos, que consumen tu cuota gratuita en Free Edition o tokens facturables en otros workspaces.
+Todo queda dentro de un único esquema, `lab_unity_gateway`: cuatro servicios de modelo, tres políticas, una función, una vista y unas pocas tablas pequeñas. No modifica nada fuera de él. Hace llamadas cortas a modelos, que consumen tu cuota gratuita en Free Edition o tokens facturables en otros workspaces.
 
 ## Documentos de apoyo
 
