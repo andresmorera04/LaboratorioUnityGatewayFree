@@ -14,7 +14,7 @@ Un laboratorio honesto distingue lo que se ejecutó de lo que solo se leyó. Aqu
 
 ## Resultados
 
-Tres rondas completas el mismo día. La última empezó desde cero: borró todo con `99_limpieza`, clonó este repositorio como carpeta Git y ejecutó los notebooks publicados. Los números cambian un poco en cada ejecución; lo que importa es que se cumpla la comprobación.
+Tres rondas el mismo día. La primera descubrió un fallo en el módulo 04, que se corrigió; las dos siguientes completaron los ocho módulos. La última empezó desde cero: borró todo con `99_limpieza`, clonó este repositorio como carpeta Git y ejecutó los notebooks publicados. Los números cambian un poco en cada ejecución; lo que importa es que se cumpla la comprobación.
 
 | Módulo | Qué se comprobó | Resultado |
 |---|---|---|
@@ -28,18 +28,20 @@ Tres rondas completas el mismo día. La última empezó desde cero: borró todo 
 | 07 | Métrica oficial, certificación y agente que la usa | 1050, con `MEASURE(ingreso_neto)` |
 | 99 | Borrar lo creado | Se borran servicios, políticas, vista, funciones y tablas |
 
+Las siete **soluciones de los ejercicios** también se ejecutaron. Cinco funcionaron a la primera; las de los módulos 03 y 04 se corrigieron y se volvieron a probar.
+
 ### Lo que no se llegó a demostrar
 
 | Qué | Por qué |
 |---|---|
 | El **respaldo** en acción (02) | Se configura y se verifica que quedó guardado, pero no se puede tumbar un modelo de Databricks para verlo actuar. El comportamiento se describe según la documentación |
 | Encontrar la **métrica nueva** con `ontology_search` (07) | La búsqueda funciona, pero un objeto recién creado tarda en indexarse y no apareció durante la prueba |
-| Los **ejercicios** de cada módulo | Quedan para ti. Sus soluciones no se ejecutaron como parte de la prueba automática |
 | Permisos entre **varias personas** (02) | Free Edition se probó con un solo usuario, que además es administrador |
 
 ### Detalles que solo se ven probando
 
 - Una política con función SQL debe conectarse a las dos fases; con solo `PRE_CALL` la API responde `400`.
+- Las funciones de política admiten solo una parte de SQL. Una función puede crearse bien y ser rechazada al conectarla.
 - El modelo rechaza repetir un número de tarjeta por su cuenta, así que la prueba de ocultamiento usa un correo inventado.
 - Un `429` aislado puede aparecer en cualquier módulo si el modelo compartido está ocupado. Repite la celda.
 - En Free Edition, `dbsql` ofreció `execute_sql` y `poll_sql_result`, sin la variante de solo lectura que menciona la documentación. El módulo 06 prefiere esa variante cuando existe.

@@ -30,20 +30,20 @@ crear_servicio("asistente_limitado", {
                      "renewal_period": "RATE_LIMIT_RENEWAL_PERIOD_MINUTE",
                      "tokens": 500}],
 })
-time.sleep(30)
-for i in range(3):
+time.sleep(65)   # empieza con un minuto limpio
+for i in range(5):
     r = preguntar(LIMITADO, "Escribe un cuento de 300 palabras.", detalle=True, max_tokens=1500)
     print(i, r["http"], r["tokens"])
 ```
 
-**Qué observar:** la primera puede pasar aunque supere el límite, porque el gateway no conoce el tamaño de la respuesta hasta que termina. Las siguientes deberían rechazarse.
+**Qué observar:** en la prueba pasaron las dos primeras, con 1610 tokens cada una, y las tres siguientes recibieron `429`. Parece un error, pero no lo es: el gateway anota el consumo después de responder, así que el límite frena las llamadas siguientes, no la que lo supera. Si todas te dan `429`, aún cuenta el consumo del minuto anterior: espera un minuto y repite.
 
 ## Módulo 04. Exigir una etiqueta
 
 ```python
 spark.sql("""
 CREATE OR REPLACE FUNCTION exigir_equipo(event VARIANT) RETURNS VARIANT LANGUAGE SQL RETURN
-  CASE WHEN event:type::string = 'request' AND event:context.request_tags.equipo::string IS NULL
+  CASE WHEN event:type::string = 'request' AND ISNULL(event:context.request_tags.equipo)
        THEN to_variant_object(named_struct('result', 'DENY',  'reason', 'Falta la etiqueta equipo.'))
        ELSE to_variant_object(named_struct('result', 'ALLOW', 'reason', '')) END
 """)
@@ -55,7 +55,9 @@ print(preguntar(PROTEGIDO, "Hola", detalle=True)["politica"])
 print(preguntar(PROTEGIDO, "Hola", detalle=True, etiquetas={"equipo": "soporte"})["texto"])
 ```
 
-**Para qué sirve en la vida real:** ningún gasto queda sin dueño.
+**Por qué `ISNULL(...)` sin convertir a texto:** el gateway no ejecuta la función como SQL normal, la traduce a un lenguaje de reglas más pequeño. La función con `::string IS NULL` se crea sin problema, pero el gateway la rechaza con un `400` al conectar la política. La lista de lo que admite está en la [referencia de funciones para políticas](https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies/policy-function-reference).
+
+**Para qué sirve en la vida real:** ninguna llamada queda sin equipo. Ten en cuenta que la etiqueta la escribe quien llama: ordena el gasto, no demuestra identidad.
 
 ## Módulo 05. Las cinco llamadas más lentas
 

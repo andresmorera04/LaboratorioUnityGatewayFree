@@ -2,7 +2,7 @@
 
 Aprende cómo funciona, cómo se opera y cómo se configura **Unity Gateway** en Databricks, paso a paso y practicando. Está escrito para personas técnicas que todavía no han tenido oportunidad de usarlo.
 
-Se probó en **Databricks Free Edition** y está pensado para llevarlo a cualquier workspace con Unity Catalog: detecta solo tu catálogo y los modelos que tienes disponibles.
+Se probó en **Databricks Free Edition** ([qué se ejecutó y qué no](docs/compatibilidad.md)) y está pensado para llevarlo a cualquier workspace con Unity Catalog: detecta solo tu catálogo y los modelos que tienes disponibles.
 
 > **Unity Gateway en una frase:** es la puerta única por la que pasa todo el tráfico de IA (modelos, agentes y herramientas), y ahí mismo decides quién entra, cuánto consume, qué se bloquea y qué queda registrado.
 
